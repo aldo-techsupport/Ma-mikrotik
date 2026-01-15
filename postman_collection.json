@@ -1,0 +1,123 @@
+{
+  "info": {
+    "name": "Mikrotik Queue Management",
+    "description": "Collection for testing Mikrotik Queue CRUD operations via Laravel proxy",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Queue",
+      "item": [
+        {
+          "name": "Get All Queues",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/queue",
+              "host": ["{{base_url}}"],
+              "path": ["queue"]
+            },
+            "description": "Retrieve all simple queues from Mikrotik"
+          }
+        },
+        {
+          "name": "Create Queue",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Test Queue\",\n  \"target\": \"192.168.1.100/32\",\n  \"max-limit\": \"10M/10M\",\n  \"burst-limit\": \"20M/20M\",\n  \"burst-threshold\": \"8M/8M\",\n  \"burst-time\": \"8s/8s\",\n  \"priority\": 8,\n  \"comment\": \"Test queue created via API\",\n  \"disabled\": false\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/queue",
+              "host": ["{{base_url}}"],
+              "path": ["queue"]
+            },
+            "description": "Create a new simple queue in Mikrotik"
+          }
+        },
+        {
+          "name": "Update Queue",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Updated Queue Name\",\n  \"max-limit\": \"15M/15M\",\n  \"comment\": \"Updated via API\",\n  \"disabled\": false\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/queue/:id",
+              "host": ["{{base_url}}"],
+              "path": ["queue", ":id"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "*1",
+                  "description": "Queue ID (e.g., *1, *2, *3)"
+                }
+              ]
+            },
+            "description": "Update an existing queue by ID"
+          }
+        },
+        {
+          "name": "Delete Queue",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/queue/:id",
+              "host": ["{{base_url}}"],
+              "path": ["queue", ":id"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "*1",
+                  "description": "Queue ID (e.g., *1, *2, *3)"
+                }
+              ]
+            },
+            "description": "Delete a queue by ID"
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8000",
+      "type": "string"
+    }
+  ]
+}

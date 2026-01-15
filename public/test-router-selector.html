@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Router Selector</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+        .test-section {
+            margin: 20px 0;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        button {
+            padding: 10px 20px;
+            margin: 5px;
+            cursor: pointer;
+        }
+        pre {
+            background: #f5f5f5;
+            padding: 10px;
+            border-radius: 5px;
+            overflow-x: auto;
+        }
+        .success { color: green; }
+        .error { color: red; }
+    </style>
+</head>
+<body>
+    <h1>Router Selector API Test</h1>
+    
+    <div class="test-section">
+        <h2>1. Test /router/list</h2>
+        <button onclick="testRouterList()">Test Router List</button>
+        <pre id="router-list-result">Click button to test...</pre>
+    </div>
+
+    <div class="test-section">
+        <h2>2. Test /router/current</h2>
+        <button onclick="testCurrentRouter()">Test Current Router</button>
+        <pre id="current-router-result">Click button to test...</pre>
+    </div>
+
+    <div class="test-section">
+        <h2>3. Test /router/select</h2>
+        <input type="number" id="router-id" placeholder="Router ID" value="1">
+        <button onclick="testSelectRouter()">Test Select Router</button>
+        <pre id="select-router-result">Click button to test...</pre>
+    </div>
+
+    <script>
+        async function testRouterList() {
+            const result = document.getElementById('router-list-result');
+            result.textContent = 'Loading...';
+            
+            try {
+                const response = await fetch('/router/list');
+                const data = await response.json();
+                result.innerHTML = `<span class="success">✓ Success</span>\n${JSON.stringify(data, null, 2)}`;
+            } catch (error) {
+                result.innerHTML = `<span class="error">✗ Error</span>\n${error.message}`;
+            }
+        }
+
+        async function testCurrentRouter() {
+            const result = document.getElementById('current-router-result');
+            result.textContent = 'Loading...';
+            
+            try {
+                const response = await fetch('/router/current');
+                const data = await response.json();
+                result.innerHTML = `<span class="${data.success ? 'success' : 'error'}">${data.success ? '✓' : '✗'}</span>\n${JSON.stringify(data, null, 2)}`;
+            } catch (error) {
+                result.innerHTML = `<span class="error">✗ Error</span>\n${error.message}`;
+            }
+        }
+
+        async function testSelectRouter() {
+            const result = document.getElementById('select-router-result');
+            const routerId = document.getElementById('router-id').value;
+            result.textContent = 'Loading...';
+            
+            try {
+                const csrfToken = document.querySelector('meta[name="csrf-token"]')?.content;
+                const response = await fetch('/router/select', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRF-TOKEN': csrfToken || '',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify({ router_id: parseInt(routerId) })
+                });
+                const data = await response.json();
+                result.innerHTML = `<span class="${data.success ? 'success' : 'error'}">${data.success ? '✓' : '✗'}</span>\n${JSON.stringify(data, null, 2)}`;
+            } catch (error) {
+                result.innerHTML = `<span class="error">✗ Error</span>\n${error.message}`;
+            }
+        }
+    </script>
+</body>
+</html>

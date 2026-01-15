@@ -1,0 +1,16 @@
+<svg width="200" height="60" viewBox="0 0 200 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Network nodes -->
+  <rect x="10" y="10" width="12" height="12" rx="2" fill="#3B82F6" stroke="#1E40AF" stroke-width="1"/>
+  <rect x="40" y="10" width="12" height="12" rx="2" fill="#3B82F6" stroke="#1E40AF" stroke-width="1"/>
+  <rect x="25" y="35" width="12" height="12" rx="2" fill="#3B82F6" stroke="#1E40AF" stroke-width="1"/>
+  
+  <!-- Connection lines -->
+  <line x1="22" y1="16" x2="40" y2="16" stroke="#1E40AF" stroke-width="2"/>
+  <line x1="16" y1="22" x2="31" y2="35" stroke="#1E40AF" stroke-width="2"/>
+  <line x1="46" y1="22" x2="31" y2="35" stroke="#1E40AF" stroke-width="2"/>
+  
+  <!-- Text -->
+  <text x="70" y="20" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#1F2937">Mikrotik</text>
+  <text x="70" y="38" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#1F2937">Dashboard</text>
+</svg></text>
+</invoke>
